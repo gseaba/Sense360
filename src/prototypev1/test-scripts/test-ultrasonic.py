@@ -11,6 +11,7 @@ if parent_dir not in sys.path:
 
 from HCSR04 import HCSR04
 
+
 # Sensor names and GPIO pins from main.py
 SENSORS = {
     "1": ("front",       15, 10),
@@ -58,17 +59,24 @@ try:
         name = SENSORS[choice][0]
         sensor = sensors[choice]
 
-        print(f"Reading {name} sensor...")
+        print(f"\nReading {name} sensor... (Press Ctrl+C to stop and return to menu)")
 
-        sensor.trigger()
-        time.sleep(0.025)
-        distance_m = sensor.get_distance()
+        try:
+            while True:
+                sensor.trigger()
+                time.sleep(0.025)
+                distance_m = sensor.get_distance()
 
-        if distance_m is None or distance_m <= 0:
-            print("No valid distance reading.")
-        else:
-            print(f"Distance: {distance_m:.3f} m "
-                  f"({distance_m * 100:.1f} cm)")
+                if distance_m is None or distance_m <= 0:
+                    print("No valid distance reading.")
+                else:
+                    print(f"Distance: {distance_m:.3f} m ({distance_m * 100:.1f} cm)")
+
+                # Short delay to prevent acoustic echoes from interfering with the next ping
+                time.sleep(0.1)
+
+        except KeyboardInterrupt:
+            print(f"\nStopped reading {name} sensor.")
 
 finally:
     for sensor in sensors.values():
