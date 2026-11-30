@@ -2,7 +2,6 @@
 import board
 import busio
 from adafruit_pca9685 import PCA9685
-import time
 
 # Motor names and PCA9685 channels
 MOTORS = {
@@ -41,13 +40,19 @@ try:
             continue
 
         name, channel = MOTORS[choice]
-        print(f"Activating {name}...")
+        print(f"\n{name} is vibrating.")
+        print("Press ENTER to stop the motor.")
 
+        # Activate motor continuously
         pca.channels[channel].duty_cycle = 65535
-        time.sleep(1)
-        pca.channels[channel].duty_cycle = 0
 
-        print(f"{name} finished.")
+        try:
+            input()
+        finally:
+            # Always turn off selected motor
+            pca.channels[channel].duty_cycle = 0
+
+        print(f"{name} stopped.")
 
 finally:
     # Ensure all motors are off when exiting
