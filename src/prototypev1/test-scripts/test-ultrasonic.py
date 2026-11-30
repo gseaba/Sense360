@@ -1,7 +1,7 @@
 
 import time
 import lgpio
-from HCSR04 import HCSR04
+from ..HCSR04 import HCSR04
 
 # Sensor names and GPIO pins from main.py
 SENSORS = {
