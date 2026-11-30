@@ -1,7 +1,15 @@
-
 import time
 import lgpio
-from ..HCSR04 import HCSR04
+import sys
+from pathlib import Path
+import lgpio
+
+# Adds /home/sense/Sense360/src/prototypev1 to Python's search path
+parent_dir = str(Path(__file__).resolve().parent.parent)
+if parent_dir not in sys.path:
+    sys.path.append(parent_dir)
+
+from HCSR04 import HCSR04
 
 # Sensor names and GPIO pins from main.py
 SENSORS = {
