@@ -6,8 +6,12 @@ const objects = document.getElementById("objects");
 const connection = document.getElementById("connection");
 const objectList = document.getElementById("object-list");
 
+const imuHeading = document.getElementById("imu-heading");
+const imuWalking = document.getElementById("imu-walking");
+const imuSpeed = document.getElementById("imu-speed");
+
 const center = 300;
-const scale = 180;       // 1 meter = 180 pixels
+const scale = 180;
 const maxDistance = 1.5;
 
 
@@ -71,7 +75,7 @@ function updateDashboard(data) {
     objects.innerHTML = "";
     objectList.innerHTML = "";
 
-    data.objects.forEach((obj, index) => {
+    (data.objects || []).forEach((obj, index) => {
 
         const rad = obj.angle * Math.PI / 180;
 
@@ -104,6 +108,50 @@ function updateDashboard(data) {
 
         objectList.appendChild(reading);
     });
+
+    if (objectList.children.length === 0) {
+        objectList.textContent = "No objects detected.";
+    }
+}
+
+
+// Update IMU information
+function updateIMU(imu) {
+
+    if (!imu) {
+        imuHeading.textContent = "--";
+        imuWalking.textContent = "Unavailable";
+        imuSpeed.textContent = "--";
+        return;
+    }
+
+    // Heading
+    if (Number.isFinite(imu.heading)) {
+        imuHeading.textContent =
+            `${imu.heading.toFixed(1)}°`;
+    } else {
+        imuHeading.textContent = "--";
+    }
+
+    // Walking status
+    if (typeof imu.walking === "boolean") {
+        imuWalking.textContent =
+            imu.walking ? "Walking" : "Stationary";
+
+        imuWalking.style.color =
+            imu.walking ? "#4ade80" : "#facc15";
+    } else {
+        imuWalking.textContent = "Unavailable";
+        imuWalking.style.color = "#9ca3af";
+    }
+
+    // Estimated speed
+    if (Number.isFinite(imu.speed)) {
+        imuSpeed.textContent =
+            `${imu.speed.toFixed(2)} m/s`;
+    } else {
+        imuSpeed.textContent = "--";
+    }
 }
 
 
@@ -127,12 +175,15 @@ function connect() {
         const data = JSON.parse(event.data);
 
         updateDashboard(data);
+        updateIMU(data.imu);
     };
 
     ws.onclose = () => {
 
         connection.textContent = "Disconnected";
         connection.style.color = "#ef4444";
+
+        updateIMU(null);
 
         setTimeout(connect, 2000);
     };

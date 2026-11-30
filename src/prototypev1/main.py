@@ -7,6 +7,7 @@ from adafruit_pca9685 import PCA9685
 import board
 import busio
 from HCSR04 import HCSR04
+from imu import IMU
 
 from communication.ipc import SensorPublisher
 
@@ -65,6 +66,8 @@ i2c = busio.I2C(board.SCL, board.SDA)
 pca = PCA9685(i2c)
 pca.frequency = 200
 
+imu = IMU(i2c, address=0x4B)
+
 devices = []
 
 for cfg in SENSORS_CONFIG:
@@ -111,12 +114,16 @@ def calculate_vibration_intensity(distance_m):
 # Dashboard Data Generation
 # ---------------------------------------------------------
 
-def create_dashboard_snapshot(readings):
+def create_dashboard_snapshot(readings, imu_data=None):
     """
     Creates a complete snapshot of the current sensor state.
 
     readings:
         Dictionary containing filtered sensor distances.
+
+    imu_data:
+        Optional dictionary containing heading, walking status,
+        and estimated speed.
     """
 
     objects = []
@@ -141,7 +148,9 @@ def create_dashboard_snapshot(readings):
 
         "sensors": readings,
 
-        "objects": objects
+        "objects": objects,
+
+        "imu": imu_data
     }
 
 
@@ -195,11 +204,17 @@ try:
 
             motor.duty_cycle = int(intensity * 65535)
 
+        # Take IMU measurements
+        imu_data = imu.read()
+
         # -------------------------------------------------
         # Publish sensor snapshot to dashboard server
         # -------------------------------------------------
 
-        snapshot = create_dashboard_snapshot(current_readings)
+        snapshot = create_dashboard_snapshot(
+            current_readings,
+            imu_data
+        )
 
         publisher.publish(snapshot)
 

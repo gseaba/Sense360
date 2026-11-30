@@ -44,6 +44,8 @@ main {
 
 .readings {
     flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
 }
 
 svg {
@@ -91,4 +93,40 @@ svg {
     padding: 12px;
     margin-bottom: 10px;
     border-radius: 8px;
+}
+
+/* IMU panel */
+
+.imu-panel {
+    background: #1f2937;
+    padding: 18px;
+    margin-top: auto;
+    border-radius: 12px;
+    border: 1px solid #374151;
+}
+
+.imu-panel h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.imu-reading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #374151;
+    font-size: 14px;
+}
+
+.imu-reading:last-child {
+    border-bottom: none;
+}
+
+.imu-reading span:first-child {
+    color: #9ca3af;
+}
+
+.imu-reading span:last-child {
+    font-weight: bold;
 }
