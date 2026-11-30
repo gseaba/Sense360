@@ -146,6 +146,10 @@ class HCSR04:
         # repeatedly.
         self._pulse_duration_s = None
 
+       # Reject known unreliable measurement range (55–60 cm)
+        if 0.55 <= distance_m <= 0.60:
+            return None
+
         if not (
             self.min_distance_m
             <= distance_m
