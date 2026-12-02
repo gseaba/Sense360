@@ -66,7 +66,7 @@ i2c = busio.I2C(board.SCL, board.SDA)
 pca = PCA9685(i2c)
 pca.frequency = 200
 
-imu = IMU(i2c, address=0x4B)
+imu = IMU(bus=8, address=0x4B)
 
 devices = []
 
