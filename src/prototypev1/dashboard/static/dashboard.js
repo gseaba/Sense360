@@ -114,6 +114,18 @@ function updateDashboard(data) {
     }
 }
 
+// Debugging packet
+ws.onmessage = (event) => {
+
+    const data = JSON.parse(event.data);
+
+    console.log("Full packet:", data);
+    console.log("IMU packet:", data.imu);
+
+    updateDashboard(data);
+    updateIMU(data.imu);
+};
+
 
 // Update IMU information
 function updateIMU(imu) {
