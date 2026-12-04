@@ -34,13 +34,13 @@ SENSORS_CONFIG = [
 # Sensor directions relative to the wearer
 DIRECTION_ANGLES = {
     "front": 0,
-    "front_right": 45,
-    "right": 90,
-    "back_right": 135,
+    "front_right": 315,
+    "right": 270,
+    "back_right": 225,
     "back": 180,
-    "back_left": 225,
-    "left": 270,
-    "front_left": 315,
+    "back_left": 135,
+    "left": 90,
+    "front_left": 45,
 }
 
 # Stagger sensor triggering order to minimize ultrasonic crosstalk
